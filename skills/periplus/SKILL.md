@@ -21,7 +21,7 @@ This skill is the research method. Mechanics live in the connected server: call 
 
 SQL reads all of your organization's captures. Before capturing, check `saved_query_get`, `pool_list` and the corpus with `sql`; every `capture` call fetches again. Capture missing URLs you already know; use `follow` only to find URLs from a starting point, with `page_limit` as the most pages you are willing to collect. When the URLs come from data already in Periplus, pass `sql` to `capture` so they never pass through your context.
 
-For broad inventories, first consider whether an official index, bulk data, API, directory or aggregator supplies the population or several fields. Choose sources for coverage, freshness, provenance and access. Periplus reads HTML, XML and JSON, not PDF or CSV; look for another view of the same information.
+For broad inventories, first consider whether an official index, bulk data, API, directory or aggregator supplies the population or several fields. Choose sources for coverage, freshness, provenance and access. Periplus reads HTML, XML, JSON and CSV/TSV (`csv_rows`), not PDF; look for another view of the same information.
 
 ## Define rows before extracting
 
