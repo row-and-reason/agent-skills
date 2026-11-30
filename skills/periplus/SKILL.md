@@ -19,7 +19,11 @@ This skill is the research method. Mechanics live in the connected server: call 
 
 ## Start from what already exists
 
-SQL reads all of your organization's captures. Before capturing, check `saved_query_get`, `pool_list` and the corpus with `sql`; every `capture` call fetches again. Capture missing URLs you already know; use `follow` only to find URLs from a starting point, with `page_limit` as the most pages you are willing to collect. When the URLs come from data already in Periplus, pass `sql` to `capture` so they never pass through your context.
+SQL reads all of your organization's captures. Before capturing, check `saved_query_get`, `pool_list` and the corpus with `sql`; every `capture` call fetches again. When the pages are already captured, `pool_add` puts them into a pool instead: free and instant, nothing is fetched. Capture missing URLs you already know; use `follow` only to find URLs from a starting point, with `page_limit` as the most pages you are willing to collect. When the URLs come from data already in Periplus, pass `sql` to `capture` so they never pass through your context.
+
+## Organize captures into pools
+
+A pool is the unit you extract from, so give each kind of page that needs its own extraction its own named pool. After exploring, classify captures with `sql` (by URL pattern or by page structure), then `pool_add` each class into its own pool: `into` for an existing pool, `name` for a new one, and `sql` returning a `capture_id` column. Save one extraction query per pool. Send future pages of that kind there with `capture(into=…)` or a repeat. Adding never changes the source pools. An added capture becomes its page's latest row in the pool until the pool's next run, so do not add an older capture over a newer one you want to keep as latest.
 
 For broad inventories, first consider whether an official index, bulk data, API, directory or aggregator supplies the population or several fields. Choose sources for coverage, freshness, provenance and access. Periplus reads HTML, XML, JSON and CSV/TSV (`csv_rows`), not PDF; look for another view of the same information.
 
