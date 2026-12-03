@@ -25,7 +25,7 @@ SQL reads all of your organization's captures. Before capturing, check `saved_qu
 
 A pool is the unit you extract from, so give each kind of page that needs its own extraction its own named pool. After exploring, classify captures with `sql` (by URL pattern or by page structure), then `pool_add` each class into its own pool: `into` for an existing pool, `name` for a new one, and `sql` returning a `capture_id` column. Save one extraction query per pool. Send future pages of that kind there with `capture(into=…)` or a repeat. Adding never changes the source pools. An added capture becomes its page's latest row in the pool until the pool's next run, so do not add an older capture over a newer one you want to keep as latest.
 
-For broad inventories, first consider whether an official index, bulk data, API, directory or aggregator supplies the population or several fields. Choose sources for coverage, freshness, provenance and access. Periplus reads HTML, XML, JSON and CSV/TSV (`csv_rows`), not PDF; look for another view of the same information.
+For broad inventories, first consider whether an official index, bulk data, API, directory or aggregator supplies the population or several fields. Choose sources for coverage, freshness, provenance and access. Periplus reads HTML, XML, JSON and CSV/TSV (`csv`), not PDF; look for another view of the same information.
 
 ## Define rows before extracting
 
@@ -51,13 +51,13 @@ Keep every input row and its stable ID, unmatched ones included, and write a der
 
 To watch pages, make their pool repeat: `capture` with a `name` and `repeat_every_days`, or `pool_update` on a named pool. Agree the pages, cadence and cost first; `pool_get` shows the repeat and `projected_captures_per_month`. A repeat runs the same call again: a fixed URL list stays fixed, while `sql` and `follow` select again each run.
 
-Periplus repeats acquisition; it does not compare semantically or send alerts. Saying alerts are active requires a separate runner and an authorized destination you have verified; otherwise say only acquisition is configured. Compare runs with `changes_sql` from `pool_get` and page text with the SQL helper `compare_captures`. Define the change that matters (a threshold, a clause, a new record) and ignore timestamps, rotating content and navigation. A failed or blocked capture is unknown, not a removal; a missing field after a template change may be an extraction failure. Report the observation interval, not an exact change time. A diff needs both captures retained, so keep the cadence shorter than the organization's retention.
+Periplus repeats acquisition; it does not compare semantically or send alerts. Saying alerts are active requires a separate runner and an authorized destination you have verified; otherwise say only acquisition is configured. Compare runs with `changes_sql` from `pool_get` and page text with the SQL helper `captures.compare`. Define the change that matters (a threshold, a clause, a new record) and ignore timestamps, rotating content and navigation. A failed or blocked capture is unknown, not a removal; a missing field after a template change may be an extraction failure. Report the observation interval, not an exact change time. A diff needs both captures retained, so keep the cadence shorter than the organization's retention.
 
 ## Validate and report coverage
 
 Check duplicates at the chosen row unit (without collapsing real variants), null rates, field shifts, malformed numbers and units, and verify a contrasting sample against the pages. Keep four states apart: absent from the source, acquisition failed, ambiguous, and a supported negative. Use explicit denominators.
 
-Compare what you set out to collect with what you got, separately: source-stated totals, URLs found, pages captured (outcomes in `pool('<id>')`), rows extracted and entities after deduplication. A finished run, a queryable page or zero rows proves neither completeness nor absence on the web. When you stop, say why: scope covered, ran out with named gaps, or a gap needs the user's decision. Mention acquisitions still running.
+Compare what you set out to collect with what you got, separately: source-stated totals, URLs found, pages captured (outcomes in `captures.pool('<id>')`), rows extracted and entities after deduplication. A finished run, a queryable page or zero rows proves neither completeness nor absence on the web. When you stop, say why: scope covered, ran out with named gaps, or a gap needs the user's decision. Mention acquisitions still running.
 
 For `bot_challenge` on a page needed for coverage, offer paid challenge resolution only with the user's consent and if the plan allows it. Report a failure separately from its inferred cause: HTTP 403 does not prove the whole site is blocked.
 
